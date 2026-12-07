@@ -77,7 +77,7 @@ svg { display: block; }
 
 /* the Kanagawa wave: zoomed in from the bottom-left and dissolved right-to-left into the wallpaper */
 #wallpaper::after, .lg-wall::after {
-  content: ''; position: absolute; left: -9vw; bottom: -7vh; height: 138%; aspect-ratio: 1 / 1; pointer-events: none;
+  content: ''; position: absolute; left: -11vw; bottom: -28vh; height: 165%; aspect-ratio: 1 / 1; pointer-events: none;
   background: url('../assets/hero-wave.webp') no-repeat 0 0 / 100% 100%;
   /* full-strength wave, dissolving only across its right-hand edge */
   -webkit-mask-image: linear-gradient(to right, #000 0%, #000 66%, rgba(0,0,0,.55) 82%, transparent 99%);
