@@ -79,8 +79,10 @@ svg { display: block; }
 #wallpaper::after, .lg-wall::after {
   content: ''; position: absolute; inset: 0; pointer-events: none;
   background: url('../assets/hero-wave.webp') no-repeat left -9vw bottom -7vh / auto 138%;
-  -webkit-mask-image: radial-gradient(ellipse 78% 95% at 0% 100%, #000 18%, rgba(0,0,0,.55) 48%, transparent 92%);
-          mask-image: radial-gradient(ellipse 78% 95% at 0% 100%, #000 18%, rgba(0,0,0,.55) 48%, transparent 92%);
+  -webkit-mask-image: linear-gradient(to right, #000 0%, #000 16%, rgba(0,0,0,.6) 36%, rgba(0,0,0,.22) 52%, transparent 68%), linear-gradient(to top, #000 55%, transparent 100%);
+  -webkit-mask-composite: source-in;
+          mask-image: linear-gradient(to right, #000 0%, #000 16%, rgba(0,0,0,.6) 36%, rgba(0,0,0,.22) 52%, transparent 68%), linear-gradient(to top, #000 55%, transparent 100%);
+          mask-composite: intersect;
   animation: waveIn 1.6s var(--mac-ease) both;
 }
 @keyframes waveIn { from { opacity: 0; transform: scale(1.06) translateX(-2%); } }
