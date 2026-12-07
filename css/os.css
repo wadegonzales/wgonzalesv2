@@ -62,16 +62,28 @@ svg { display: block; }
 #wallpaper { position: absolute; inset: 0; z-index: 0; transition: opacity .5s var(--mac-ease); }
 #os[data-wall="cream"] #wallpaper {
   background:
-    url('../assets/hero-wave.webp') no-repeat 6% 112% / min(92vh, 62vw),
     var(--wave-pattern),
     radial-gradient(110% 90% at 30% 10%, var(--cream-soft) 0%, var(--cream) 60%, #ffe79a 100%);
 }
 #os[data-wall="blue"] #wallpaper {
   background:
-    url('../assets/hero-wave.webp') no-repeat 6% 112% / min(92vh, 62vw),
     var(--wave-cream),
     radial-gradient(110% 90% at 30% 10%, #2e5adf 0%, var(--blue) 55%, #0f2260 100%);
 }
+
+
+/* the Kanagawa wave: zoomed in from the bottom-left and dissolved right-to-left into the wallpaper */
+#wallpaper::after, @keyframes waveIn { from { opacity: 0; transform: scale(1.06) translateX(-2%); } }
+
+/* the Kanagawa wave: zoomed in from the bottom-left and dissolved right-to-left into the wallpaper */
+#wallpaper::after, .lg-wall::after {
+  content: ''; position: absolute; inset: 0; pointer-events: none;
+  background: url('../assets/hero-wave.webp') no-repeat left -9vw bottom -7vh / auto 138%;
+  -webkit-mask-image: radial-gradient(ellipse 78% 95% at 0% 100%, #000 18%, rgba(0,0,0,.55) 48%, transparent 92%);
+          mask-image: radial-gradient(ellipse 78% 95% at 0% 100%, #000 18%, rgba(0,0,0,.55) 48%, transparent 92%);
+  animation: waveIn 1.6s var(--mac-ease) both;
+}
+@keyframes waveIn { from { opacity: 0; transform: scale(1.06) translateX(-2%); } }
 
 /* ---------------------------------------------------------------- Menu bar */
 #menubar {
@@ -406,8 +418,8 @@ body.dock-hide #dockInner { transform: translateY(130%); }
 /* ---------------------------------------------------------------- Login */
 #login { position: fixed; inset: 0; z-index: 10000; display: flex; flex-direction: column; align-items: center; justify-content: space-between; padding: 8vh 0 6vh; color: var(--cream-soft); transition: opacity .7s var(--mac-ease), transform .7s var(--mac-ease), visibility 0s .7s; }
 #login.gone { opacity: 0; transform: scale(1.06); visibility: hidden; pointer-events: none; }
+.lg-wall::after { opacity: .35; background-position: left -9vw bottom -7vh; }
 .lg-wall { position: absolute; inset: 0; z-index: -1; background: var(--wave-cream), radial-gradient(110% 90% at 30% 10%, #2e5adf 0%, var(--blue) 55%, #0f2260 100%); }
-.lg-wall::after { content: ''; position: absolute; inset: 0; background: url('../assets/hero-wave.webp') no-repeat 50% 112% / min(78vh, 80vw); opacity: .3; }
 .lg-clock { text-align: center; text-shadow: 0 0.125rem 1.25rem rgba(10,25,80,.35); }
 .lg-date { font-size: clamp(1rem, 2.4vh, 1.375rem); font-weight: 600; opacity: .9; }
 .lg-time { font-family: var(--font-display); font-style: italic; font-size: clamp(4.75rem, 15vh, 8.25rem); line-height: 1; font-weight: 700; letter-spacing: -.02em; margin-top: 0.125rem; }
