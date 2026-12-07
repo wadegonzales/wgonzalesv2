@@ -77,12 +77,11 @@ svg { display: block; }
 
 /* the Kanagawa wave: zoomed in from the bottom-left and dissolved right-to-left into the wallpaper */
 #wallpaper::after, .lg-wall::after {
-  content: ''; position: absolute; inset: 0; pointer-events: none;
-  background: url('../assets/hero-wave.webp') no-repeat left -9vw bottom -7vh / auto 138%;
-  -webkit-mask-image: linear-gradient(to right, #000 0%, #000 16%, rgba(0,0,0,.6) 36%, rgba(0,0,0,.22) 52%, transparent 68%), linear-gradient(to top, #000 55%, transparent 100%);
-  -webkit-mask-composite: source-in;
-          mask-image: linear-gradient(to right, #000 0%, #000 16%, rgba(0,0,0,.6) 36%, rgba(0,0,0,.22) 52%, transparent 68%), linear-gradient(to top, #000 55%, transparent 100%);
-          mask-composite: intersect;
+  content: ''; position: absolute; left: -9vw; bottom: -7vh; height: 138%; aspect-ratio: 1 / 1; pointer-events: none;
+  background: url('../assets/hero-wave.webp') no-repeat 0 0 / 100% 100%;
+  /* full-strength wave, dissolving only across its right-hand edge */
+  -webkit-mask-image: linear-gradient(to right, #000 0%, #000 66%, rgba(0,0,0,.55) 82%, transparent 99%);
+          mask-image: linear-gradient(to right, #000 0%, #000 66%, rgba(0,0,0,.55) 82%, transparent 99%);
   animation: waveIn 1.6s var(--mac-ease) both;
 }
 @keyframes waveIn { from { opacity: 0; transform: scale(1.06) translateX(-2%); } }
@@ -420,7 +419,7 @@ body.dock-hide #dockInner { transform: translateY(130%); }
 /* ---------------------------------------------------------------- Login */
 #login { position: fixed; inset: 0; z-index: 10000; display: flex; flex-direction: column; align-items: center; justify-content: space-between; padding: 8vh 0 6vh; color: var(--cream-soft); transition: opacity .7s var(--mac-ease), transform .7s var(--mac-ease), visibility 0s .7s; }
 #login.gone { opacity: 0; transform: scale(1.06); visibility: hidden; pointer-events: none; }
-.lg-wall::after { opacity: .35; background-position: left -9vw bottom -7vh; }
+.lg-wall::after { opacity: .35; left: 50%; margin-left: -50vh; bottom: -12vh; height: 100%; }
 .lg-wall { position: absolute; inset: 0; z-index: -1; background: var(--wave-cream), radial-gradient(110% 90% at 30% 10%, #2e5adf 0%, var(--blue) 55%, #0f2260 100%); }
 .lg-clock { text-align: center; text-shadow: 0 0.125rem 1.25rem rgba(10,25,80,.35); }
 .lg-date { font-size: clamp(1rem, 2.4vh, 1.375rem); font-weight: 600; opacity: .9; }
