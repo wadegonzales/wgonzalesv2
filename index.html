@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Wade Gonzales — Portfolio</title>
+<meta name="description" content="Portfolio of Harvey Wade Gonzales — a Filipino graphic and UI/UX designer. Event visual identity, esports UI/UX, branding and video editing, laid out as a desktop.">
+<meta name="theme-color" content="#fff1be">
+<meta property="og:title" content="Wade Gonzales — Portfolio">
+<meta property="og:description" content="Graphic design, event branding, UI/UX and video editing by Harvey Wade Gonzales.">
+<meta property="og:image" content="assets/hero-wave.webp">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preload" href="assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Averia+Serif+Libre:ital,wght@0,400;0,700;1,400;1,700&display=swap">
+<link rel="stylesheet" href="css/os.css">
+</head>
+<body>
+
+<!-- shared SVG gradients used by every app icon -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="gBlue" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a63dc"/><stop offset="1" stop-color="#1a3daa"/></linearGradient>
+    <linearGradient id="gInk"  x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1f3f98"/><stop offset="1" stop-color="#0d1f58"/></linearGradient>
+    <linearGradient id="gCream" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffaf0"/><stop offset="1" stop-color="#ffe9a0"/></linearGradient>
+  </defs>
+</svg>
+
+<div id="os" data-wall="cream" aria-live="polite">
+  <div id="wallpaper"></div>
+
+  <!-- ============ MENU BAR ============ -->
+  <header id="menubar">
+    <div class="mb-left" id="mbLeft"></div>
+    <div class="mb-right">
+      <button class="mb-item mb-icon" id="mbWifi" aria-label="Wi-Fi"><svg viewBox="0 0 20 20" width="18" height="18"><path d="M2 7.5a11 11 0 0 1 16 0M5 10.8a6.6 6.6 0 0 1 10 0M8 14a2.4 2.4 0 0 1 4 0" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><circle cx="10" cy="16.6" r="1.2" fill="currentColor"/></svg></button>
+      <button class="mb-item mb-icon" id="mbBattery" aria-label="Battery"><svg viewBox="0 0 28 14" width="26" height="14"><rect x="1" y="1.5" width="22" height="11" rx="3" fill="none" stroke="currentColor" stroke-width="1.3" opacity=".7"/><rect x="3" y="3.5" width="16" height="7" rx="1.6" fill="currentColor"/><path d="M25 5v4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" opacity=".7"/></svg></button>
+      <button class="mb-item mb-icon" id="mbSearch" aria-label="Spotlight Search"><svg viewBox="0 0 20 20" width="16" height="16"><circle cx="8.5" cy="8.5" r="5.6" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m13 13 4.4 4.4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+      <button class="mb-item mb-icon" id="mbControl" aria-label="Control Centre"><svg viewBox="0 0 20 20" width="17" height="17"><rect x="1.5" y="4" width="17" height="4" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="6" cy="6" r="1.5" fill="currentColor"/><rect x="1.5" y="12" width="17" height="4" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="14" cy="14" r="1.5" fill="currentColor"/></svg></button>
+      <button class="mb-item" id="mbClock" aria-label="Date and time"></button>
+    </div>
+  </header>
+
+  <!-- ============ DESKTOP ============ -->
+  <main id="desktop" aria-label="Desktop">
+    <div id="icons"></div>
+    <div id="rubber" hidden></div>
+    <div id="windows"></div>
+  </main>
+
+  <!-- ============ DOCK ============ -->
+  <nav id="dock" aria-label="Dock"><div id="dockInner"></div></nav>
+
+  <!-- ============ POPOVERS / OVERLAYS ============ -->
+  <div id="menuDrop" class="dropdown" hidden></div>
+  <div id="ctxMenu" class="dropdown ctx" hidden></div>
+
+  <div id="spotlight" hidden>
+    <div class="sp-box">
+      <div class="sp-field">
+        <svg viewBox="0 0 20 20" width="24" height="24"><circle cx="8.5" cy="8.5" r="5.6" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="m13 13 4.4 4.4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+        <input id="spInput" type="text" placeholder="Spotlight Search" autocomplete="off" spellcheck="false" aria-label="Spotlight Search">
+      </div>
+      <ul id="spResults" role="listbox"></ul>
+    </div>
+  </div>
+
+  <div id="control" class="popover" hidden>
+    <div class="cc-grid">
+      <button class="cc-tile on" data-cc><i><svg viewBox="0 0 20 20" width="18" height="18"><path d="M2 7.5a11 11 0 0 1 16 0M5 10.8a6.6 6.6 0 0 1 10 0M8 14a2.4 2.4 0 0 1 4 0" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><circle cx="10" cy="16.6" r="1.2" fill="currentColor"/></svg></i><span><b>Wi-Fi</b><small>Portfolio-5G</small></span></button>
+      <button class="cc-tile on" data-cc><i><svg viewBox="0 0 20 20" width="18" height="18"><path d="m6 6 8 8-4 4V2l4 4-8 8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></i><span><b>Bluetooth</b><small>On</small></span></button>
+      <button class="cc-tile" data-cc><i><svg viewBox="0 0 20 20" width="18" height="18"><path d="M16 12.5A7 7 0 0 1 7.500 4a7 7 0 1 0 8.500 8.500Z" fill="currentColor"/></svg></i><span><b>Focus</b><small>Off</small></span></button>
+      <button class="cc-tile on" data-cc><i><svg viewBox="0 0 20 20" width="18" height="18"><path d="M3 10a7 7 0 0 1 14 0M3 10v4h3v-4H3Zm11 0v4h3v-4h-3Z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></i><span><b>Sound</b><small>On</small></span></button>
+    </div>
+    <label class="cc-slider"><b>Display</b><input id="ccBright" type="range" min="55" max="100" value="100" aria-label="Brightness"></label>
+    <label class="cc-slider"><b>Sound</b><input type="range" min="0" max="100" value="65" aria-label="Volume"></label>
+  </div>
+
+  <div id="calendar" class="popover" hidden></div>
+  <div id="notifs" aria-live="polite"></div>
+  <div id="modalLayer" hidden></div>
+  <div id="quicklook" hidden></div>
+</div>
+
+<!-- ============ LOGIN SCREEN ============ -->
+<div id="login">
+  <div class="lg-wall"></div>
+  <div class="lg-clock"><div class="lg-date" id="lgDate"></div><div class="lg-time" id="lgTime"></div></div>
+  <form class="lg-user" id="lgForm" autocomplete="off">
+    <div class="lg-avatar"><img src="assets/logo-wg.webp" alt="WG monogram"></div>
+    <div class="lg-name">Wade Gonzales</div>
+    <div class="lg-field"><input id="lgPass" type="password" placeholder="Enter Password" aria-label="Press Enter to log in"><button type="submit" aria-label="Log in"><svg viewBox="0 0 20 20" width="16" height="16"><path d="M4 10h11m-5-5 5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+    <div class="lg-hint">Touch ID or press Enter to continue</div>
+  </form>
+  <div class="lg-foot"><button type="button" id="lgSkip">Skip</button></div>
+</div>
+
+<div id="printSheet" aria-hidden="true"></div>
+
+<noscript>
+  <div style="position:fixed;inset:0;z-index:999;background:#fff1be;color:#1a3daa;padding:2rem;font-family:Georgia,serif">
+    <h1>Wade Gonzales — Portfolio</h1>
+    <p>This portfolio is an interactive desktop and needs JavaScript. Contact: <a href="mailto:wadegonzales016@gmail.com">wadegonzales016@gmail.com</a> · <a href="https://github.com/wadegonzales">GitHub</a> · <a href="https://instagram.com/lokishikun">@lokishikun</a></p>
+  </div>
+</noscript>
+
+<script src="js/os.js"></script>
+</body>
+</html>
