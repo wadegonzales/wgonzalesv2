@@ -784,17 +784,15 @@
       wait(900, function () { notify({ title: 'Welcome to my portfolio', msg: 'Double-click a file on the desktop to open it, or press <b>⌘K</b> to search.', ms: 8000, fn: function () { openApp('intro'); } }); });
     }
   }
-  function lockScreen() { closeFloaters(); login.classList.remove('gone'); tick(); if (!coarse) wait(300, function () { $('#lgPass').focus(); }); }
-  $('#lgForm').addEventListener('submit', function (e) { e.preventDefault(); unlock(); });
-  $('#lgSkip').onclick = unlock;
-  document.addEventListener('keydown', function (e) { if (e.key === 'Enter' && !login.classList.contains('gone') && document.activeElement !== $('#lgPass')) unlock(); });
+  function lockScreen() { closeFloaters(); login.classList.remove('gone'); tick(); }
+  login.addEventListener('click', unlock);
+  document.addEventListener('keydown', function (e) { if (!login.classList.contains('gone') && !/^(Shift|Control|Alt|Meta|CapsLock)$/.test(e.key)) unlock(); });
 
   /* ------------------------------------------------------------ init */
   try { var sw = localStorage.getItem('wgWall'); if (sw) os.dataset.wall = sw; } catch (e) {}
   document.body.classList.add('dock-hide');
   buildIcons(); buildDock(); renderMenubar();
   window.addEventListener('resize', function () { layoutIcons(false); });
-  if (!coarse) wait(400, function () { $('#lgPass').focus({ preventScroll: true }); });
   if (/[?&]skip\b|#desktop/.test(location.search + location.hash)) unlock();
   window.__os = { openApp: openApp, openFinder: openFinder, unlock: unlock, wins: wins, projects: projects, openQL: openQL, minWin: minWin, zoomWin: zoomWin, focusWin: focusWin, closeWin: closeWin };
 })();
