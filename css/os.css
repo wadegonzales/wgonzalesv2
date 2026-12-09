@@ -417,9 +417,9 @@ body.dock-hide #dockInner { transform: translateY(130%); }
 .ql-nav:hover { background: rgba(255,241,190,.3); } .ql-nav.prev { left: 0.625rem; } .ql-nav.next { right: 0.625rem; }
 
 /* ---------------------------------------------------------------- Login */
-#login { position: fixed; inset: 0; z-index: 10000; display: flex; flex-direction: column; align-items: center; justify-content: space-between; padding: 8vh 0 6vh; color: var(--cream-soft); transition: opacity .7s var(--mac-ease), transform .7s var(--mac-ease), visibility 0s .7s; }
+#login { cursor: pointer; position: fixed; inset: 0; z-index: 10000; display: flex; flex-direction: column; align-items: center; justify-content: space-between; padding: 8vh 0 6vh; color: var(--cream-soft); transition: opacity .7s var(--mac-ease), transform .7s var(--mac-ease), visibility 0s .7s; }
 #login.gone { opacity: 0; transform: scale(1.06); visibility: hidden; pointer-events: none; }
-.lg-wall::after { opacity: .35; left: 50%; margin-left: -50vh; bottom: -12vh; height: 100%; }
+.lg-wall::after { opacity: .28; }
 .lg-wall { position: absolute; inset: 0; z-index: -1; background: var(--wave-cream), radial-gradient(110% 90% at 30% 10%, #2e5adf 0%, var(--blue) 55%, #0f2260 100%); }
 .lg-clock { text-align: center; text-shadow: 0 0.125rem 1.25rem rgba(10,25,80,.35); }
 .lg-date { font-size: clamp(1rem, 2.4vh, 1.375rem); font-weight: 600; opacity: .9; }
@@ -432,7 +432,9 @@ body.dock-hide #dockInner { transform: translateY(130%); }
 .lg-field input { flex: 1; min-width: 0; border: 0; background: none; outline: none; color: var(--cream-soft); font-size: 0.875rem; }
 .lg-field input::placeholder { color: rgba(255,248,222,.7); }
 .lg-field button { width: 1.625rem; height: 1.625rem; border-radius: 50%; display: grid; place-items: center; background: rgba(255,241,190,.3); color: var(--cream-soft); cursor: pointer; }
-.lg-hint { font-size: 0.75rem; opacity: .8; text-shadow: 0 0.0625rem 0.375rem rgba(10,25,80,.4); }
+.lg-hint { animation: hintPulse 2.4s ease-in-out infinite; letter-spacing: .02em; margin-top: 4px; }
+@keyframes hintPulse { 50% { opacity: .45; } }
+.lg-hint { padding: 0.375rem 0.875rem; border-radius: 99px; background: rgba(18,41,110,.55); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); font-size: 0.875rem; font-weight: 700; opacity: .95; text-shadow: 0 0.0625rem 0.375rem rgba(10,25,80,.4); }
 .lg-foot button { font-size: 0.75rem; opacity: .7; padding: 0.375rem 0.75rem; border-radius: 0.375rem; cursor: pointer; color: var(--cream-soft); }
 .lg-foot button:hover { opacity: 1; background: rgba(255,241,190,.15); }
 .lg-user.shake { animation: shake .35s; }
