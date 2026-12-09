@@ -88,13 +88,11 @@
 <div id="login">
   <div class="lg-wall"></div>
   <div class="lg-clock"><div class="lg-date" id="lgDate"></div><div class="lg-time" id="lgTime"></div></div>
-  <form class="lg-user" id="lgForm" autocomplete="off">
+  <div class="lg-user" id="lgUser">
     <div class="lg-avatar"><img src="assets/logo-wg.webp" alt="WG monogram"></div>
     <div class="lg-name">Wade Gonzales</div>
-    <div class="lg-field"><input id="lgPass" type="password" placeholder="Enter Password" aria-label="Press Enter to log in"><button type="submit" aria-label="Log in"><svg viewBox="0 0 20 20" width="16" height="16"><path d="M4 10h11m-5-5 5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
-    <div class="lg-hint">Touch ID or press Enter to continue</div>
-  </form>
-  <div class="lg-foot"><button type="button" id="lgSkip">Skip</button></div>
+    <div class="lg-hint" id="lgHint">Click anything to log in</div>
+  </div>
 </div>
 
 <div id="printSheet" aria-hidden="true"></div>
